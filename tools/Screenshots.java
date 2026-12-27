@@ -24,7 +24,7 @@ public final class Screenshots {
         MainWindow[] window = new MainWindow[1];
         SwingUtilities.invokeAndWait(() -> {
             window[0] = new MainWindow();
-            window[0].setSize(980, 640);
+            window[0].setSize(780, 540);
             window[0].setVisible(true);
             window[0].openProject(Path.of(args[0]));
         });
