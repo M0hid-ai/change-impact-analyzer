@@ -26,6 +26,8 @@ final class ImpactMapPanel extends JPanel {
     private static final int ROW_GAP = 14;
     private static final int COLUMN_GAP = 70;
     private static final int MARGIN = 24;
+    /** Every second column sits lower, so a line that skips a column passes beside its boxes. */
+    private static final int STAGGER = (BOX_HEIGHT + ROW_GAP) / 2;
 
     private transient ImpactReport report;
 
@@ -54,7 +56,7 @@ final class ImpactMapPanel extends JPanel {
             width += COLUMN_GAP + columnWidth(metrics, column);
             rows = Math.max(rows, column.size());
         }
-        return new Dimension(width, MARGIN * 2 + rows * (BOX_HEIGHT + ROW_GAP));
+        return new Dimension(width, MARGIN * 2 + STAGGER + rows * (BOX_HEIGHT + ROW_GAP));
     }
 
     @Override
@@ -90,9 +92,11 @@ final class ImpactMapPanel extends JPanel {
         String changed = report.change().type();
         boxes.put(changed, new Rectangle(MARGIN, MARGIN, boxWidth(metrics, changed), BOX_HEIGHT));
         int x = MARGIN + boxWidth(metrics, changed) + COLUMN_GAP;
+        boolean lower = true;
         for (List<ImpactedType> column : columns().values()) {
             int width = columnWidth(metrics, column);
-            int y = MARGIN;
+            int y = lower ? MARGIN + STAGGER : MARGIN;
+            lower = !lower;
             for (ImpactedType type : column) {
                 boxes.put(type.name(), new Rectangle(x, y, width, BOX_HEIGHT));
                 y += BOX_HEIGHT + ROW_GAP;
