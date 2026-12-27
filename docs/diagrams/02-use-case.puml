@@ -1,0 +1,25 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+left to right direction
+actor Developer as dev
+rectangle "Change Impact Analyzer" {
+  usecase "Open project" as U1
+  usecase "Browse types and members" as U2
+  usecase "Analyze impact of a change" as U3
+  usecase "Choose tracing strategy" as U4
+  usecase "See why a type is affected" as U5
+  usecase "View impact map" as U6
+  usecase "Export report" as U7
+  usecase "Resolve source code" as U8
+}
+dev -- U1
+dev -- U2
+dev -- U3
+dev -- U7
+U1 ..> U8 : <<include>>
+U3 <.. U4 : <<extend>>
+U3 <.. U5 : <<extend>>
+U3 <.. U6 : <<extend>>
+@enduml
