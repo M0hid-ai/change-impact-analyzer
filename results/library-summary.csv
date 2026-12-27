@@ -1,0 +1,7 @@
+subject,kind,changes,undetected,strategy,tp,fp,fn,precision,recall,f1,exact
+library,rename,59,0,direct,56,126,0,0.308,1.000,0.471,22
+library,rename,59,0,class,56,200,0,0.219,1.000,0.359,22
+library,rename,59,0,method,56,62,0,0.475,1.000,0.644,28
+library,stub,59,0,direct,111,64,37,0.634,0.750,0.687,32
+library,stub,59,0,class,132,103,16,0.562,0.892,0.689,33
+library,stub,59,0,method,108,10,40,0.915,0.730,0.812,44
