@@ -22,6 +22,7 @@ public final class TestMain {
     public static void main(String[] args) {
         AtomicInteger passed = new AtomicInteger();
         AtomicInteger failed = new AtomicInteger();
+        AtomicInteger skipped = new AtomicInteger();
         LauncherDiscoveryRequest request = LauncherDiscoveryRequestBuilder.request()
                 .selectors(DiscoverySelectors.selectClasspathRoots(Set.of(Path.of(args[0])))).build();
         LauncherFactory.create().execute(request, new TestExecutionListener() {
@@ -35,16 +36,17 @@ public final class TestMain {
             @Override
             public void executionFinished(TestIdentifier test, TestExecutionResult result) {
                 boolean ok = result.getStatus() == TestExecutionResult.Status.SUCCESSFUL;
+                boolean skippedTest = result.getStatus() == TestExecutionResult.Status.ABORTED;
                 if (!test.isTest() && ok) {
                     return;
                 }
-                (ok ? passed : failed).incrementAndGet();
+                (ok ? passed : skippedTest ? skipped : failed).incrementAndGet();
                 String parent = plan.getParent(test).map(TestIdentifier::getDisplayName).orElse("");
-                System.out.println((ok ? "PASS  " : "FAIL  ") + parent + "." + test.getDisplayName());
+                System.out.println((ok ? "PASS  " : skippedTest ? "SKIP  " : "FAIL  ") + parent + "." + test.getDisplayName());
                 result.getThrowable().ifPresent(error -> System.out.println("      " + error));
             }
         });
-        System.out.println(passed + " passed, " + failed + " failed");
+        System.out.println(passed + " passed, " + failed + " failed, " + skipped + " skipped");
         System.exit(failed.get() == 0 && passed.get() > 0 ? 0 : 1);
     }
 }
