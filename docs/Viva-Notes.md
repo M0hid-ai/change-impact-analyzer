@@ -16,7 +16,9 @@ We compared three ways of following the links. To see which is best, we changed 
 4. Open the **Impact map** tab.
 5. Switch to **Direct dependents** and analyze again. Only one type is left, so three effects are missed.
 
-Check `java -version` on the demo computer beforehand. It must be a JDK, 17 or newer. If the demo fails, use the screenshots in `docs/images`.
+Check `java -version` on the demo computer beforehand. It must be a JDK, 17 or newer. If the demo fails, show `docs/images/demo.gif`.
+
+You can also run `./scripts/demo.ps1` in PowerShell. It plays a guided demo of about one minute with captions, using three small projects: `samples/shop`, `samples/bank` and `samples/clinic`. They were made for the demo and were not part of the experiment.
 
 ## Words to know
 
