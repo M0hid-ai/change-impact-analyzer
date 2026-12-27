@@ -1,0 +1,27 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+start
+:Compile subject and run its tests;
+if (All tests pass?) then (no)
+  :Stop with error;
+  stop
+endif
+while (More methods?) is (yes)
+  fork
+    :Rename the method;
+    :Compile all sources;
+    :Record types with errors;
+  fork again
+    :Replace the body with a default result;
+    :Run all unit tests;
+    :Record types with failing tests;
+  end fork
+  :Predict impact with each strategy;
+  :Compare prediction with recorded impact;
+endwhile (no)
+:Compute precision, recall and F1;
+:Write CSV files;
+stop
+@enduml
