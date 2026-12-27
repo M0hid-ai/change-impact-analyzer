@@ -14,7 +14,7 @@ Muhammad Huzaifa, Mohid Fida, Muhammad Faizan Ameer Chohan, Syed Muhammad Taha B
 You need a **JDK, version 17 or newer** (a plain Java runtime has no compiler, and the tool needs one).
 
 1. Download `change-impact-analyzer.jar` from the [latest release](https://github.com/M0hid-ai/change-impact-analyzer/releases/latest).
-2. Double-click it, or run `java -jar change-impact-analyzer.jar`.
+2. Open a terminal in the folder with the file and run `java -jar change-impact-analyzer.jar`. Double-clicking the file also works if your computer opens `.jar` files with Java.
 3. Choose **Open project...** and select a folder with Java source, for example `samples/library`.
 
 The same analysis works on the command line:
