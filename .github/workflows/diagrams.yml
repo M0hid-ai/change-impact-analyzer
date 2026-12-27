@@ -1,0 +1,18 @@
+name: Draw diagrams
+on:
+  push:
+    branches: [main]
+    paths: ['docs/diagrams/*.puml', '.github/workflows/diagrams.yml']
+permissions:
+  contents: read
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -q && sudo apt-get install -y -q plantuml graphviz fonts-liberation
+      - run: plantuml -Djava.awt.headless=true -SdefaultFontName="Liberation Sans" -Sdpi=160 -tpng -failfast2 docs/diagrams/*.puml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: diagrams
+          path: docs/diagrams/*.png
