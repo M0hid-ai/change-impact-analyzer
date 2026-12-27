@@ -1,0 +1,9 @@
+package,lines,covered_lines,line_coverage,branch_coverage
+impact.ui,290,249,85.9%,63.6%
+impact,11,0,0.0%,0.0%
+impact.parser,265,256,96.6%,89.2%
+impact.model,93,92,98.9%,100.0%
+impact.cli,57,57,100.0%,100.0%
+impact.analysis,95,95,100.0%,100.0%
+impact.report,57,57,100.0%,93.8%
+TOTAL,868,806,92.9%,86.1%
