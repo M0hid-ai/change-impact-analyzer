@@ -24,6 +24,20 @@ java -jar change-impact-analyzer.jar list samples/library
 java -jar change-impact-analyzer.jar analyze samples/library --change "DailyFinePolicy#maximum()"
 ```
 
+## See a demo
+
+![Guided demo with three small projects](docs/images/demo.gif)
+
+To play it in the real window, run `./scripts/demo.ps1` in PowerShell. To try it yourself, open one of these projects:
+
+| Project | Change to try | What you see |
+|---|---|---|
+| `samples/shop` | `Price`, `percent(int)` | The method chain warns about 3 types, the baseline about 10 |
+| `samples/bank` | `TieredInterest`, `yearlyInterest(long)` | The method chain finds users behind an interface that the baseline misses |
+| `samples/clinic` | `Reminder`, `textFor(Appointment)` | A small change with only one affected type |
+
+These three are made-up examples for the demo. They were not part of the experiment below.
+
 ## Three ways to trace a change
 
 | Strategy | Option | What it follows |
@@ -60,7 +74,8 @@ Both projects are small and were written by us, so the numbers may not hold for 
 |---|---|
 | `src/main/java` | The tool |
 | `src/test/java` | Its tests, and the experiment in `impact/evaluation` |
-| `samples/library` | Sample project with its own tests |
+| `samples/library` | Sample project with its own tests, used in the experiment |
+| `samples/shop`, `bank`, `clinic` | Small projects for the demo |
 | `docs` | Documents, diagrams and their PlantUML source |
 | `results` | Measurements from the experiment |
 | `scripts` | Build, test and experiment scripts for PowerShell |
@@ -69,6 +84,7 @@ Both projects are small and were written by us, so the numbers may not hold for 
 ./scripts/build.ps1        # compile and create dist/change-impact-analyzer.jar
 ./scripts/test.ps1         # run all tests and measure coverage
 ./scripts/experiment.ps1   # repeat the experiment
+./scripts/demo.ps1         # play the guided demo
 ```
 
 ## Third-party software
