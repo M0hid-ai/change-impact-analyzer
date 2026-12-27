@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+actor Developer as dev
+participant ":MainWindow" as win
+participant ":AnalysisController" as ctl
+participant "strategy:MethodChainStrategy" as str
+participant "traversal:ImpactTraversal" as tra
+participant "graph:DependencyGraph" as gra
+participant "report:ImpactReport" as rep
+dev -> win : Analyze impact
+win -> ctl : analyze(change, strategy)
+ctl -> str : analyze(project, change)
+create tra
+str -> tra : new(memberGraph, changed, limit)
+loop until no unvisited dependents are left
+  tra -> gra : dependentsOf(node)
+  gra --> tra : dependents
+end
+loop for each reached member
+  str -> tra : distanceTo(member), pathTo(member)
+  tra --> str : distance, path
+end
+create rep
+str -> rep : new(change, name, impacted, total)
+str --> ctl : report
+ctl --> win : report
+win --> dev : table, map and summary
+@enduml
