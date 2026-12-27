@@ -1,0 +1,7 @@
+subject,kind,changes,undetected,strategy,tp,fp,fn,precision,recall,f1,exact
+tool,rename,135,0,direct,76,265,0,0.223,1.000,0.365,20
+tool,rename,135,0,class,76,696,0,0.098,1.000,0.179,2
+tool,rename,135,0,method,76,314,0,0.195,1.000,0.326,35
+tool,stub,112,23,direct,118,83,186,0.587,0.388,0.467,39
+tool,stub,112,23,class,211,210,93,0.501,0.694,0.582,35
+tool,stub,112,23,method,154,43,150,0.782,0.507,0.615,47
