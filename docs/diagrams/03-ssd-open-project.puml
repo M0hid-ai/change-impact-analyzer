@@ -1,0 +1,16 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+actor Developer as dev
+participant ":System" as sys
+dev -> sys : openProject(folder)
+alt folder contains Java source
+  sys --> dev : types, dependency count
+  opt code has compile errors
+    sys --> dev : number of compile errors
+  end
+else missing folder or no Java files
+  sys --> dev : error message
+end
+@enduml
