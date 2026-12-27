@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+package "Presentation" {
+  [impact.ui\nSwing window] as ui
+  [impact.cli\nCommand line] as cli
+}
+package "Application" {
+  [impact.report\nTXT, CSV, HTML writers] as report
+  [impact.analysis\nThree impact strategies] as analysis
+}
+package "Source access" {
+  [impact.parser\nBuilds the model] as parser
+}
+package "Domain" {
+  [impact.model\nGraphs, changes, reports] as model
+}
+[JDK compiler API] as jdk
+ui --> analysis
+ui --> parser
+ui --> report
+cli --> analysis
+cli --> parser
+cli --> report
+analysis --> model
+report --> model
+parser --> model
+parser --> jdk
+@enduml
