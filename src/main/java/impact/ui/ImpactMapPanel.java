@@ -10,7 +10,7 @@ import java.awt.Dimension;
 import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
-import java.awt.Point;
+import java.awt.Rectangle;
 import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -68,28 +68,38 @@ final class ImpactMapPanel extends JPanel {
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         FontMetrics metrics = g.getFontMetrics();
 
-        Map<String, Point> rightEdges = new HashMap<>();
-        String changed = report.change().type();
-        int changedWidth = boxWidth(metrics, changed);
-        drawBox(g, changed, MARGIN, MARGIN, changedWidth, RiskColors.CHANGED);
-        rightEdges.put(changed, new Point(MARGIN + changedWidth, MARGIN + BOX_HEIGHT / 2));
+        Map<String, Rectangle> boxes = layOut(g.getFontMetrics());
+        g.setColor(new Color(0xA9B4BC));
+        g.setStroke(new BasicStroke(1.3f));
+        Rectangle changed = boxes.get(report.change().type());
+        for (ImpactedType type : report.impacted()) {
+            Rectangle from = boxes.getOrDefault(previousType(type), changed);
+            Rectangle to = boxes.get(type.name());
+            g.drawLine(from.x + from.width, from.y + BOX_HEIGHT / 2, to.x, to.y + BOX_HEIGHT / 2);
+        }
+        // Boxes come last so that no line runs through a name.
+        drawBox(g, report.change().type(), changed, RiskColors.CHANGED);
+        for (ImpactedType type : report.impacted()) {
+            drawBox(g, type.name(), boxes.get(type.name()), RiskColors.of(type.risk()));
+        }
+        g.dispose();
+    }
 
-        int x = MARGIN + changedWidth + COLUMN_GAP;
+    private Map<String, Rectangle> layOut(FontMetrics metrics) {
+        Map<String, Rectangle> boxes = new HashMap<>();
+        String changed = report.change().type();
+        boxes.put(changed, new Rectangle(MARGIN, MARGIN, boxWidth(metrics, changed), BOX_HEIGHT));
+        int x = MARGIN + boxWidth(metrics, changed) + COLUMN_GAP;
         for (List<ImpactedType> column : columns().values()) {
             int width = columnWidth(metrics, column);
             int y = MARGIN;
             for (ImpactedType type : column) {
-                Point from = rightEdges.getOrDefault(previousType(type), rightEdges.get(changed));
-                g.setColor(new Color(0xA9B4BC));
-                g.setStroke(new BasicStroke(1.3f));
-                g.drawLine(from.x, from.y, x, y + BOX_HEIGHT / 2);
-                drawBox(g, type.name(), x, y, width, RiskColors.of(type.risk()));
-                rightEdges.put(type.name(), new Point(x + width, y + BOX_HEIGHT / 2));
+                boxes.put(type.name(), new Rectangle(x, y, width, BOX_HEIGHT));
                 y += BOX_HEIGHT + ROW_GAP;
             }
             x += width + COLUMN_GAP;
         }
-        g.dispose();
+        return boxes;
     }
 
     /** The last different type on the path, which is where the connecting line starts. */
@@ -103,14 +113,14 @@ final class ImpactMapPanel extends JPanel {
         return "";
     }
 
-    private static void drawBox(Graphics2D g, String name, int x, int y, int width, Color color) {
+    private static void drawBox(Graphics2D g, String name, Rectangle box, Color color) {
         g.setColor(Color.WHITE);
-        g.fillRoundRect(x, y, width, BOX_HEIGHT, 6, 6);
+        g.fillRoundRect(box.x, box.y, box.width, box.height, 6, 6);
         g.setColor(color);
         g.setStroke(new BasicStroke(1.6f));
-        g.drawRoundRect(x, y, width, BOX_HEIGHT, 6, 6);
+        g.drawRoundRect(box.x, box.y, box.width, box.height, 6, 6);
         FontMetrics metrics = g.getFontMetrics();
-        g.drawString(simpleName(name), x + 10, y + (BOX_HEIGHT + metrics.getAscent() - metrics.getDescent()) / 2);
+        g.drawString(simpleName(name), box.x + 10, box.y + (box.height + metrics.getAscent() - metrics.getDescent()) / 2);
     }
 
     private static int columnWidth(FontMetrics metrics, List<ImpactedType> column) {
