@@ -47,6 +47,23 @@ class ImpactMapPanelTest {
         assertTrue(panel.getPreferredSize().width > 200);
     }
 
+    /** A line from Price to Far passes the column of Near and must not cross out its name. */
+    @Test
+    void linesStayBehindBoxes() {
+        ImpactedType near = new ImpactedType("Near", 1, List.of("Price", "Near"));
+        ImpactedType far = new ImpactedType("Far", 2, List.of("Price#a()", "Price#b()", "Far"));
+        ImpactMapPanel panel = new ImpactMapPanel();
+        panel.show(new ImpactReport(ChangeTarget.ofType("Price"), "Test", List.of(near, far), 3));
+        BufferedImage image = paint(panel);
+        int red = RiskColors.of(near.risk()).getRGB();
+        int middle = 24 + 14;
+        int left = 0;
+        while (image.getRGB(left, middle) != red) {
+            left++;
+        }
+        assertEquals(java.awt.Color.WHITE.getRGB(), image.getRGB(left + 5, middle));
+    }
+
     @Test
     void isBlankWithoutReport() {
         ImpactMapPanel panel = new ImpactMapPanel();
