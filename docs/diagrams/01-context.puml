@@ -1,0 +1,17 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+left to right direction
+actor "Developer or\nmaintainer" as dev
+rectangle "Change Impact Analyzer" as tool
+folder "Java project\n(source files)" as src
+rectangle "JDK compiler" as jdk
+file "Report file\n(txt, csv, html)" as rep
+dev --> tool : project folder,\nproposed change
+tool --> dev : affected types, risk,\nreason, impact map
+src --> tool : source code
+tool --> jdk : source text
+jdk --> tool : syntax trees,\nresolved names, errors
+tool --> rep : exported report
+@enduml
