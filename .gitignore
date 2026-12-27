@@ -1,0 +1,12 @@
+# build output
+out/
+dist/
+target/
+*.class
+# IDE files
+.idea/
+.vscode/
+*.iml
+# assignment brief (contains other groups' names)
+SE Project.docx
+~$*
