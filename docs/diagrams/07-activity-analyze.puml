@@ -1,0 +1,26 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+start
+:Choose project folder;
+:Find Java source files;
+if (Any Java files?) then (no)
+  :Show error message;
+  stop
+endif
+:Parse and resolve with the JDK compiler;
+if (Compile errors?) then (yes)
+  :Warn that links may be missing;
+endif
+:Build type graph and member graph;
+:Choose type, member and strategy;
+:Walk the graph from the change;
+if (Dependents found?) then (yes)
+  :Rate risk from distance;
+  :Show table, map and reasons;
+else (no)
+  :Show that nothing depends on it;
+endif
+stop
+@enduml
