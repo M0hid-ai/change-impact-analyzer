@@ -1,0 +1,355 @@
+subject,kind,change,detected,strategy,tp,fp,fn,actual
+library,rename,"library.Book#isbn()",true,direct,5,4,0,library.Catalog library.LibraryDesk library.LoanLedger library.LoanService library.ReservationService
+library,rename,"library.Book#isbn()",true,class,5,7,0,library.Catalog library.LibraryDesk library.LoanLedger library.LoanService library.ReservationService
+library,rename,"library.Book#isbn()",true,method,5,0,0,library.Catalog library.LibraryDesk library.LoanLedger library.LoanService library.ReservationService
+library,stub,"library.Book#isbn()",true,direct,6,3,0,library.Catalog library.LibraryDesk library.LoanLedger library.LoanService library.ReservationService library.SearchService
+library,stub,"library.Book#isbn()",true,class,6,5,0,library.Catalog library.LibraryDesk library.LoanLedger library.LoanService library.ReservationService library.SearchService
+library,stub,"library.Book#isbn()",true,method,5,0,1,library.Catalog library.LibraryDesk library.LoanLedger library.LoanService library.ReservationService library.SearchService
+library,rename,"library.Book#title()",true,direct,4,5,0,library.Catalog library.OverdueReport library.ReminderService library.SearchService
+library,rename,"library.Book#title()",true,class,4,8,0,library.Catalog library.OverdueReport library.ReminderService library.SearchService
+library,rename,"library.Book#title()",true,method,4,1,0,library.Catalog library.OverdueReport library.ReminderService library.SearchService
+library,stub,"library.Book#title()",true,direct,6,3,0,library.Catalog library.LibraryDesk library.LoanLedger library.OverdueReport library.ReminderService library.SearchService
+library,stub,"library.Book#title()",true,class,6,5,0,library.Catalog library.LibraryDesk library.LoanLedger library.OverdueReport library.ReminderService library.SearchService
+library,stub,"library.Book#title()",true,method,5,0,1,library.Catalog library.LibraryDesk library.LoanLedger library.OverdueReport library.ReminderService library.SearchService
+library,rename,"library.Book#author()",true,direct,1,8,0,library.SearchService
+library,rename,"library.Book#author()",true,class,1,11,0,library.SearchService
+library,rename,"library.Book#author()",true,method,1,1,0,library.SearchService
+library,stub,"library.Book#author()",true,direct,1,8,0,library.SearchService
+library,stub,"library.Book#author()",true,class,1,10,0,library.SearchService
+library,stub,"library.Book#author()",true,method,1,1,0,library.SearchService
+library,rename,"library.Book#describe()",true,direct,2,7,0,library.LibraryDesk library.ReservationService
+library,rename,"library.Book#describe()",true,class,2,10,0,library.LibraryDesk library.ReservationService
+library,rename,"library.Book#describe()",true,method,2,0,0,library.LibraryDesk library.ReservationService
+library,stub,"library.Book#describe()",true,direct,2,7,0,library.LibraryDesk library.ReservationService
+library,stub,"library.Book#describe()",true,class,2,9,0,library.LibraryDesk library.ReservationService
+library,stub,"library.Book#describe()",true,method,2,0,0,library.LibraryDesk library.ReservationService
+library,rename,"library.Catalog#add(Book)",true,direct,1,1,0,library.LibraryDesk
+library,rename,"library.Catalog#add(Book)",true,class,1,1,0,library.LibraryDesk
+library,rename,"library.Catalog#add(Book)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.Catalog#add(Book)",true,direct,2,0,0,library.LibraryDesk library.SearchService
+library,stub,"library.Catalog#add(Book)",true,class,2,0,0,library.LibraryDesk library.SearchService
+library,stub,"library.Catalog#add(Book)",true,method,1,0,1,library.LibraryDesk library.SearchService
+library,rename,"library.Catalog#find(Isbn)",true,direct,1,1,0,library.LibraryDesk
+library,rename,"library.Catalog#find(Isbn)",true,class,1,1,0,library.LibraryDesk
+library,rename,"library.Catalog#find(Isbn)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.Catalog#find(Isbn)",true,direct,1,1,0,library.LibraryDesk
+library,stub,"library.Catalog#find(Isbn)",true,class,1,1,0,library.LibraryDesk
+library,stub,"library.Catalog#find(Isbn)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.Catalog#all()",true,direct,1,1,0,library.SearchService
+library,rename,"library.Catalog#all()",true,class,1,1,0,library.SearchService
+library,rename,"library.Catalog#all()",true,method,1,1,0,library.SearchService
+library,stub,"library.Catalog#all()",true,direct,2,0,0,library.LibraryDesk library.SearchService
+library,stub,"library.Catalog#all()",true,class,2,0,0,library.LibraryDesk library.SearchService
+library,stub,"library.Catalog#all()",true,method,2,0,0,library.LibraryDesk library.SearchService
+library,rename,"library.CopyTracker#addCopies(Isbn,int)",true,direct,1,2,0,library.LibraryDesk
+library,rename,"library.CopyTracker#addCopies(Isbn,int)",true,class,1,2,0,library.LibraryDesk
+library,rename,"library.CopyTracker#addCopies(Isbn,int)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.CopyTracker#addCopies(Isbn,int)",true,direct,3,0,0,library.LibraryDesk library.LoanService library.ReservationService
+library,stub,"library.CopyTracker#addCopies(Isbn,int)",true,class,3,0,0,library.LibraryDesk library.LoanService library.ReservationService
+library,stub,"library.CopyTracker#addCopies(Isbn,int)",true,method,1,0,2,library.LibraryDesk library.LoanService library.ReservationService
+library,rename,"library.CopyTracker#available(Isbn)",true,direct,1,2,0,library.ReservationService
+library,rename,"library.CopyTracker#available(Isbn)",true,class,1,2,0,library.ReservationService
+library,rename,"library.CopyTracker#available(Isbn)",true,method,1,2,0,library.ReservationService
+library,stub,"library.CopyTracker#available(Isbn)",true,direct,3,0,0,library.LibraryDesk library.LoanService library.ReservationService
+library,stub,"library.CopyTracker#available(Isbn)",true,class,3,0,0,library.LibraryDesk library.LoanService library.ReservationService
+library,stub,"library.CopyTracker#available(Isbn)",true,method,3,0,0,library.LibraryDesk library.LoanService library.ReservationService
+library,rename,"library.CopyTracker#take(Isbn)",true,direct,1,2,0,library.LoanService
+library,rename,"library.CopyTracker#take(Isbn)",true,class,1,2,0,library.LoanService
+library,rename,"library.CopyTracker#take(Isbn)",true,method,1,1,0,library.LoanService
+library,stub,"library.CopyTracker#take(Isbn)",true,direct,2,1,0,library.LibraryDesk library.LoanService
+library,stub,"library.CopyTracker#take(Isbn)",true,class,2,1,0,library.LibraryDesk library.LoanService
+library,stub,"library.CopyTracker#take(Isbn)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.CopyTracker#putBack(Isbn)",true,direct,1,2,0,library.LoanService
+library,rename,"library.CopyTracker#putBack(Isbn)",true,class,1,2,0,library.LoanService
+library,rename,"library.CopyTracker#putBack(Isbn)",true,method,1,1,0,library.LoanService
+library,stub,"library.CopyTracker#putBack(Isbn)",true,direct,2,1,0,library.LibraryDesk library.LoanService
+library,stub,"library.CopyTracker#putBack(Isbn)",true,class,2,1,0,library.LibraryDesk library.LoanService
+library,stub,"library.CopyTracker#putBack(Isbn)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.DailyFinePolicy#fineFor(Loan,LocalDate)",true,direct,0,1,0,
+library,rename,"library.DailyFinePolicy#fineFor(Loan,LocalDate)",true,class,0,1,0,
+library,rename,"library.DailyFinePolicy#fineFor(Loan,LocalDate)",true,method,0,4,0,
+library,stub,"library.DailyFinePolicy#fineFor(Loan,LocalDate)",true,direct,1,0,3,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,stub,"library.DailyFinePolicy#fineFor(Loan,LocalDate)",true,class,1,0,3,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,stub,"library.DailyFinePolicy#fineFor(Loan,LocalDate)",true,method,4,0,0,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,rename,"library.DailyFinePolicy#chargeableDays(Loan,LocalDate)",true,direct,1,0,0,library.GraceFinePolicy
+library,rename,"library.DailyFinePolicy#chargeableDays(Loan,LocalDate)",true,class,1,0,0,library.GraceFinePolicy
+library,rename,"library.DailyFinePolicy#chargeableDays(Loan,LocalDate)",true,method,1,3,0,library.GraceFinePolicy
+library,stub,"library.DailyFinePolicy#chargeableDays(Loan,LocalDate)",true,direct,1,0,3,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,stub,"library.DailyFinePolicy#chargeableDays(Loan,LocalDate)",true,class,1,0,3,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,stub,"library.DailyFinePolicy#chargeableDays(Loan,LocalDate)",true,method,4,0,0,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,rename,"library.DailyFinePolicy#maximum()",true,direct,0,1,0,
+library,rename,"library.DailyFinePolicy#maximum()",true,class,0,1,0,
+library,rename,"library.DailyFinePolicy#maximum()",true,method,0,4,0,
+library,stub,"library.DailyFinePolicy#maximum()",true,direct,1,0,3,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,stub,"library.DailyFinePolicy#maximum()",true,class,1,0,3,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,stub,"library.DailyFinePolicy#maximum()",true,method,4,0,0,library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport
+library,rename,"library.FineAccounts#charge(Member,long)",true,direct,1,1,0,library.LoanService
+library,rename,"library.FineAccounts#charge(Member,long)",true,class,1,1,0,library.LoanService
+library,rename,"library.FineAccounts#charge(Member,long)",true,method,1,1,0,library.LoanService
+library,stub,"library.FineAccounts#charge(Member,long)",true,direct,2,0,0,library.LibraryDesk library.LoanService
+library,stub,"library.FineAccounts#charge(Member,long)",true,class,2,0,0,library.LibraryDesk library.LoanService
+library,stub,"library.FineAccounts#charge(Member,long)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.FineAccounts#pay(Member,long)",true,direct,1,1,0,library.LibraryDesk
+library,rename,"library.FineAccounts#pay(Member,long)",true,class,1,1,0,library.LibraryDesk
+library,rename,"library.FineAccounts#pay(Member,long)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.FineAccounts#pay(Member,long)",true,direct,1,1,0,library.LibraryDesk
+library,stub,"library.FineAccounts#pay(Member,long)",true,class,1,1,0,library.LibraryDesk
+library,stub,"library.FineAccounts#pay(Member,long)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.FineAccounts#balanceOf(Member)",true,direct,0,2,0,
+library,rename,"library.FineAccounts#balanceOf(Member)",true,class,0,2,0,
+library,rename,"library.FineAccounts#balanceOf(Member)",true,method,0,2,0,
+library,stub,"library.FineAccounts#balanceOf(Member)",true,direct,2,0,0,library.LibraryDesk library.LoanService
+library,stub,"library.FineAccounts#balanceOf(Member)",true,class,2,0,0,library.LibraryDesk library.LoanService
+library,stub,"library.FineAccounts#balanceOf(Member)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.FineAccounts#isClear(Member)",true,direct,1,1,0,library.LoanService
+library,rename,"library.FineAccounts#isClear(Member)",true,class,1,1,0,library.LoanService
+library,rename,"library.FineAccounts#isClear(Member)",true,method,1,1,0,library.LoanService
+library,stub,"library.FineAccounts#isClear(Member)",true,direct,2,0,0,library.LibraryDesk library.LoanService
+library,stub,"library.FineAccounts#isClear(Member)",true,class,2,0,0,library.LibraryDesk library.LoanService
+library,stub,"library.FineAccounts#isClear(Member)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.GraceFinePolicy#chargeableDays(Loan,LocalDate)",true,direct,0,0,0,
+library,rename,"library.GraceFinePolicy#chargeableDays(Loan,LocalDate)",true,class,0,0,0,
+library,rename,"library.GraceFinePolicy#chargeableDays(Loan,LocalDate)",true,method,0,4,0,
+library,stub,"library.GraceFinePolicy#chargeableDays(Loan,LocalDate)",true,direct,0,0,1,library.LibraryDesk
+library,stub,"library.GraceFinePolicy#chargeableDays(Loan,LocalDate)",true,class,0,0,1,library.LibraryDesk
+library,stub,"library.GraceFinePolicy#chargeableDays(Loan,LocalDate)",true,method,1,3,0,library.LibraryDesk
+library,rename,"library.Isbn#isValid(String)",true,direct,0,6,0,
+library,rename,"library.Isbn#isValid(String)",true,class,0,15,0,
+library,rename,"library.Isbn#isValid(String)",true,method,0,0,0,
+library,stub,"library.Isbn#isValid(String)",true,direct,6,0,8,library.Book library.Catalog library.CopyTracker library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService library.ReservationQueue library.ReservationService library.SearchService
+library,stub,"library.Isbn#isValid(String)",true,class,14,0,0,library.Book library.Catalog library.CopyTracker library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService library.ReservationQueue library.ReservationService library.SearchService
+library,stub,"library.Isbn#isValid(String)",true,method,0,0,14,library.Book library.Catalog library.CopyTracker library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService library.ReservationQueue library.ReservationService library.SearchService
+library,rename,"library.Isbn#formatted()",true,direct,1,5,0,library.Catalog
+library,rename,"library.Isbn#formatted()",true,class,1,14,0,library.Catalog
+library,rename,"library.Isbn#formatted()",true,method,1,1,0,library.Catalog
+library,stub,"library.Isbn#formatted()",true,direct,1,5,0,library.Catalog
+library,stub,"library.Isbn#formatted()",true,class,1,13,0,library.Catalog
+library,stub,"library.Isbn#formatted()",true,method,1,1,0,library.Catalog
+library,rename,"library.LibraryDesk#addBook(Book,int)",true,direct,0,0,0,
+library,rename,"library.LibraryDesk#addBook(Book,int)",true,class,0,0,0,
+library,rename,"library.LibraryDesk#addBook(Book,int)",true,method,0,0,0,
+library,stub,"library.LibraryDesk#addBook(Book,int)",true,direct,0,0,0,
+library,stub,"library.LibraryDesk#addBook(Book,int)",true,class,0,0,0,
+library,stub,"library.LibraryDesk#addBook(Book,int)",true,method,0,0,0,
+library,rename,"library.LibraryDesk#join(Member)",true,direct,0,0,0,
+library,rename,"library.LibraryDesk#join(Member)",true,class,0,0,0,
+library,rename,"library.LibraryDesk#join(Member)",true,method,0,0,0,
+library,stub,"library.LibraryDesk#join(Member)",true,direct,0,0,0,
+library,stub,"library.LibraryDesk#join(Member)",true,class,0,0,0,
+library,stub,"library.LibraryDesk#join(Member)",true,method,0,0,0,
+library,rename,"library.LibraryDesk#borrow(String,Isbn,LocalDate)",true,direct,0,0,0,
+library,rename,"library.LibraryDesk#borrow(String,Isbn,LocalDate)",true,class,0,0,0,
+library,rename,"library.LibraryDesk#borrow(String,Isbn,LocalDate)",true,method,0,0,0,
+library,stub,"library.LibraryDesk#borrow(String,Isbn,LocalDate)",true,direct,0,0,0,
+library,stub,"library.LibraryDesk#borrow(String,Isbn,LocalDate)",true,class,0,0,0,
+library,stub,"library.LibraryDesk#borrow(String,Isbn,LocalDate)",true,method,0,0,0,
+library,rename,"library.LibraryDesk#giveBack(String,Isbn,LocalDate)",true,direct,0,0,0,
+library,rename,"library.LibraryDesk#giveBack(String,Isbn,LocalDate)",true,class,0,0,0,
+library,rename,"library.LibraryDesk#giveBack(String,Isbn,LocalDate)",true,method,0,0,0,
+library,stub,"library.LibraryDesk#giveBack(String,Isbn,LocalDate)",true,direct,0,0,0,
+library,stub,"library.LibraryDesk#giveBack(String,Isbn,LocalDate)",true,class,0,0,0,
+library,stub,"library.LibraryDesk#giveBack(String,Isbn,LocalDate)",true,method,0,0,0,
+library,rename,"library.LibraryDesk#reserve(String,Isbn)",true,direct,0,0,0,
+library,rename,"library.LibraryDesk#reserve(String,Isbn)",true,class,0,0,0,
+library,rename,"library.LibraryDesk#reserve(String,Isbn)",true,method,0,0,0,
+library,stub,"library.LibraryDesk#reserve(String,Isbn)",true,direct,0,0,0,
+library,stub,"library.LibraryDesk#reserve(String,Isbn)",true,class,0,0,0,
+library,stub,"library.LibraryDesk#reserve(String,Isbn)",true,method,0,0,0,
+library,rename,"library.LibraryDesk#payFine(String,long)",true,direct,0,0,0,
+library,rename,"library.LibraryDesk#payFine(String,long)",true,class,0,0,0,
+library,rename,"library.LibraryDesk#payFine(String,long)",true,method,0,0,0,
+library,stub,"library.LibraryDesk#payFine(String,long)",true,direct,0,0,0,
+library,stub,"library.LibraryDesk#payFine(String,long)",true,class,0,0,0,
+library,stub,"library.LibraryDesk#payFine(String,long)",true,method,0,0,0,
+library,rename,"library.LibraryDesk#find(String)",true,direct,0,0,0,
+library,rename,"library.LibraryDesk#find(String)",true,class,0,0,0,
+library,rename,"library.LibraryDesk#find(String)",true,method,0,0,0,
+library,stub,"library.LibraryDesk#find(String)",true,direct,0,0,0,
+library,stub,"library.LibraryDesk#find(String)",true,class,0,0,0,
+library,stub,"library.LibraryDesk#find(String)",true,method,0,0,0,
+library,rename,"library.Loan#startingOn(LocalDate,Member,Book)",true,direct,1,7,0,library.LoanService
+library,rename,"library.Loan#startingOn(LocalDate,Member,Book)",true,class,1,7,0,library.LoanService
+library,rename,"library.Loan#startingOn(LocalDate,Member,Book)",true,method,1,1,0,library.LoanService
+library,stub,"library.Loan#startingOn(LocalDate,Member,Book)",true,direct,7,0,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Loan#startingOn(LocalDate,Member,Book)",true,class,7,0,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Loan#startingOn(LocalDate,Member,Book)",true,method,2,0,5,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,rename,"library.Loan#isOverdue(LocalDate)",true,direct,1,7,0,library.LoanLedger
+library,rename,"library.Loan#isOverdue(LocalDate)",true,class,1,7,0,library.LoanLedger
+library,rename,"library.Loan#isOverdue(LocalDate)",true,method,1,6,0,library.LoanLedger
+library,stub,"library.Loan#isOverdue(LocalDate)",true,direct,7,0,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Loan#isOverdue(LocalDate)",true,class,7,0,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Loan#isOverdue(LocalDate)",true,method,7,0,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,rename,"library.Loan#daysLate(LocalDate)",true,direct,2,6,0,library.DailyFinePolicy library.ReminderService
+library,rename,"library.Loan#daysLate(LocalDate)",true,class,2,6,0,library.DailyFinePolicy library.ReminderService
+library,rename,"library.Loan#daysLate(LocalDate)",true,method,2,4,0,library.DailyFinePolicy library.ReminderService
+library,stub,"library.Loan#daysLate(LocalDate)",true,direct,6,1,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Loan#daysLate(LocalDate)",true,class,6,1,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Loan#daysLate(LocalDate)",true,method,6,0,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.LoanService library.OverdueReport library.ReminderService
+library,rename,"library.LoanLedger#record(Loan)",true,direct,1,3,0,library.LoanService
+library,rename,"library.LoanLedger#record(Loan)",true,class,1,3,0,library.LoanService
+library,rename,"library.LoanLedger#record(Loan)",true,method,1,1,0,library.LoanService
+library,stub,"library.LoanLedger#record(Loan)",true,direct,4,0,0,library.LibraryDesk library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.LoanLedger#record(Loan)",true,class,4,0,0,library.LibraryDesk library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.LoanLedger#record(Loan)",true,method,2,0,2,library.LibraryDesk library.LoanService library.OverdueReport library.ReminderService
+library,rename,"library.LoanLedger#close(Member,Isbn)",true,direct,1,3,0,library.LoanService
+library,rename,"library.LoanLedger#close(Member,Isbn)",true,class,1,3,0,library.LoanService
+library,rename,"library.LoanLedger#close(Member,Isbn)",true,method,1,1,0,library.LoanService
+library,stub,"library.LoanLedger#close(Member,Isbn)",true,direct,2,2,0,library.LibraryDesk library.LoanService
+library,stub,"library.LoanLedger#close(Member,Isbn)",true,class,2,2,0,library.LibraryDesk library.LoanService
+library,stub,"library.LoanLedger#close(Member,Isbn)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.LoanLedger#openLoansOf(Member)",true,direct,1,3,0,library.LoanService
+library,rename,"library.LoanLedger#openLoansOf(Member)",true,class,1,3,0,library.LoanService
+library,rename,"library.LoanLedger#openLoansOf(Member)",true,method,1,1,0,library.LoanService
+library,stub,"library.LoanLedger#openLoansOf(Member)",true,direct,2,2,0,library.LibraryDesk library.LoanService
+library,stub,"library.LoanLedger#openLoansOf(Member)",true,class,2,2,0,library.LibraryDesk library.LoanService
+library,stub,"library.LoanLedger#openLoansOf(Member)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.LoanLedger#overdueOn(LocalDate)",true,direct,2,2,0,library.OverdueReport library.ReminderService
+library,rename,"library.LoanLedger#overdueOn(LocalDate)",true,class,2,2,0,library.OverdueReport library.ReminderService
+library,rename,"library.LoanLedger#overdueOn(LocalDate)",true,method,2,0,0,library.OverdueReport library.ReminderService
+library,stub,"library.LoanLedger#overdueOn(LocalDate)",true,direct,2,2,0,library.OverdueReport library.ReminderService
+library,stub,"library.LoanLedger#overdueOn(LocalDate)",true,class,2,2,0,library.OverdueReport library.ReminderService
+library,stub,"library.LoanLedger#overdueOn(LocalDate)",true,method,2,0,0,library.OverdueReport library.ReminderService
+library,rename,"library.LoanService#lend(Member,Book,LocalDate)",true,direct,1,0,0,library.LibraryDesk
+library,rename,"library.LoanService#lend(Member,Book,LocalDate)",true,class,1,0,0,library.LibraryDesk
+library,rename,"library.LoanService#lend(Member,Book,LocalDate)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.LoanService#lend(Member,Book,LocalDate)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.LoanService#lend(Member,Book,LocalDate)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.LoanService#lend(Member,Book,LocalDate)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.LoanService#takeBack(Member,Book,LocalDate)",true,direct,1,0,0,library.LibraryDesk
+library,rename,"library.LoanService#takeBack(Member,Book,LocalDate)",true,class,1,0,0,library.LibraryDesk
+library,rename,"library.LoanService#takeBack(Member,Book,LocalDate)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.LoanService#takeBack(Member,Book,LocalDate)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.LoanService#takeBack(Member,Book,LocalDate)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.LoanService#takeBack(Member,Book,LocalDate)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.Member#id()",true,direct,4,7,0,library.FineAccounts library.LoanLedger library.MemberRegistry library.ReservationQueue
+library,rename,"library.Member#id()",true,class,4,11,0,library.FineAccounts library.LoanLedger library.MemberRegistry library.ReservationQueue
+library,rename,"library.Member#id()",true,method,4,3,0,library.FineAccounts library.LoanLedger library.MemberRegistry library.ReservationQueue
+library,stub,"library.Member#id()",true,direct,5,5,0,library.LibraryDesk library.LoanLedger library.LoanService library.MemberRegistry library.ReservationQueue
+library,stub,"library.Member#id()",true,class,5,8,0,library.LibraryDesk library.LoanLedger library.LoanService library.MemberRegistry library.ReservationQueue
+library,stub,"library.Member#id()",true,method,5,2,0,library.LibraryDesk library.LoanLedger library.LoanService library.MemberRegistry library.ReservationQueue
+library,rename,"library.Member#name()",true,direct,4,7,0,library.LoanLedger library.MessageLog library.OverdueReport library.ReservationQueue
+library,rename,"library.Member#name()",true,class,4,11,0,library.LoanLedger library.MessageLog library.OverdueReport library.ReservationQueue
+library,rename,"library.Member#name()",true,method,4,4,0,library.LoanLedger library.MessageLog library.OverdueReport library.ReservationQueue
+library,stub,"library.Member#name()",true,direct,5,5,1,library.LibraryDesk library.MemberRegistry library.MessageLog library.OverdueReport library.ReminderService library.ReservationService
+library,stub,"library.Member#name()",true,class,6,7,0,library.LibraryDesk library.MemberRegistry library.MessageLog library.OverdueReport library.ReminderService library.ReservationService
+library,stub,"library.Member#name()",true,method,5,3,1,library.LibraryDesk library.MemberRegistry library.MessageLog library.OverdueReport library.ReminderService library.ReservationService
+library,rename,"library.Member#type()",true,direct,1,10,0,library.Loan
+library,rename,"library.Member#type()",true,class,1,14,0,library.Loan
+library,rename,"library.Member#type()",true,method,1,2,0,library.Loan
+library,stub,"library.Member#type()",true,direct,5,5,3,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Member#type()",true,class,8,5,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.Member#type()",true,method,3,0,5,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,rename,"library.Member#mayBorrowAnother(int)",true,direct,1,10,0,library.LoanService
+library,rename,"library.Member#mayBorrowAnother(int)",true,class,1,14,0,library.LoanService
+library,rename,"library.Member#mayBorrowAnother(int)",true,method,1,1,0,library.LoanService
+library,stub,"library.Member#mayBorrowAnother(int)",true,direct,2,8,0,library.LibraryDesk library.LoanService
+library,stub,"library.Member#mayBorrowAnother(int)",true,class,2,11,0,library.LibraryDesk library.LoanService
+library,stub,"library.Member#mayBorrowAnother(int)",true,method,2,0,0,library.LibraryDesk library.LoanService
+library,rename,"library.MemberRegistry#register(Member)",true,direct,1,0,0,library.LibraryDesk
+library,rename,"library.MemberRegistry#register(Member)",true,class,1,0,0,library.LibraryDesk
+library,rename,"library.MemberRegistry#register(Member)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#register(Member)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#register(Member)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#register(Member)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.MemberRegistry#isRegistered(String)",true,direct,0,1,0,
+library,rename,"library.MemberRegistry#isRegistered(String)",true,class,0,1,0,
+library,rename,"library.MemberRegistry#isRegistered(String)",true,method,0,1,0,
+library,stub,"library.MemberRegistry#isRegistered(String)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#isRegistered(String)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#isRegistered(String)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.MemberRegistry#find(String)",true,direct,1,0,0,library.LibraryDesk
+library,rename,"library.MemberRegistry#find(String)",true,class,1,0,0,library.LibraryDesk
+library,rename,"library.MemberRegistry#find(String)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#find(String)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#find(String)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.MemberRegistry#find(String)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.MemberType#loanLimit()",true,direct,1,1,0,library.Member
+library,rename,"library.MemberType#loanLimit()",true,class,1,15,0,library.Member
+library,rename,"library.MemberType#loanLimit()",true,method,1,2,0,library.Member
+library,stub,"library.MemberType#loanLimit()",true,direct,1,1,2,library.LibraryDesk library.LoanService library.Member
+library,stub,"library.MemberType#loanLimit()",true,class,3,11,0,library.LibraryDesk library.LoanService library.Member
+library,stub,"library.MemberType#loanLimit()",true,method,3,0,0,library.LibraryDesk library.LoanService library.Member
+library,rename,"library.MemberType#loanDays()",true,direct,1,1,0,library.Loan
+library,rename,"library.MemberType#loanDays()",true,class,1,15,0,library.Loan
+library,rename,"library.MemberType#loanDays()",true,method,1,2,0,library.Loan
+library,stub,"library.MemberType#loanDays()",true,direct,1,1,7,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.MemberType#loanDays()",true,class,8,6,0,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,stub,"library.MemberType#loanDays()",true,method,3,0,5,library.DailyFinePolicy library.GraceFinePolicy library.LibraryDesk library.Loan library.LoanLedger library.LoanService library.OverdueReport library.ReminderService
+library,rename,"library.MessageLog#send(Member,String)",true,direct,0,0,0,
+library,rename,"library.MessageLog#send(Member,String)",true,class,0,0,0,
+library,rename,"library.MessageLog#send(Member,String)",true,method,0,3,0,
+library,stub,"library.MessageLog#send(Member,String)",true,direct,0,0,3,library.LibraryDesk library.ReminderService library.ReservationService
+library,stub,"library.MessageLog#send(Member,String)",true,class,0,0,3,library.LibraryDesk library.ReminderService library.ReservationService
+library,stub,"library.MessageLog#send(Member,String)",true,method,3,0,0,library.LibraryDesk library.ReminderService library.ReservationService
+library,rename,"library.MessageLog#messages()",true,direct,0,0,0,
+library,rename,"library.MessageLog#messages()",true,class,0,0,0,
+library,rename,"library.MessageLog#messages()",true,method,0,0,0,
+library,stub,"library.MessageLog#messages()",true,direct,0,0,3,library.LibraryDesk library.ReminderService library.ReservationService
+library,stub,"library.MessageLog#messages()",true,class,0,0,3,library.LibraryDesk library.ReminderService library.ReservationService
+library,stub,"library.MessageLog#messages()",true,method,0,0,3,library.LibraryDesk library.ReminderService library.ReservationService
+library,rename,"library.MoneyFormat#format(long)",true,direct,2,0,0,library.LibraryDesk library.OverdueReport
+library,rename,"library.MoneyFormat#format(long)",true,class,2,0,0,library.LibraryDesk library.OverdueReport
+library,rename,"library.MoneyFormat#format(long)",true,method,2,0,0,library.LibraryDesk library.OverdueReport
+library,stub,"library.MoneyFormat#format(long)",true,direct,2,0,0,library.LibraryDesk library.OverdueReport
+library,stub,"library.MoneyFormat#format(long)",true,class,2,0,0,library.LibraryDesk library.OverdueReport
+library,stub,"library.MoneyFormat#format(long)",true,method,2,0,0,library.LibraryDesk library.OverdueReport
+library,rename,"library.OverdueReport#print(LocalDate)",true,direct,0,0,0,
+library,rename,"library.OverdueReport#print(LocalDate)",true,class,0,0,0,
+library,rename,"library.OverdueReport#print(LocalDate)",true,method,0,0,0,
+library,stub,"library.OverdueReport#print(LocalDate)",true,direct,0,0,0,
+library,stub,"library.OverdueReport#print(LocalDate)",true,class,0,0,0,
+library,stub,"library.OverdueReport#print(LocalDate)",true,method,0,0,0,
+library,rename,"library.OverdueReport#line(Loan,LocalDate)",true,direct,0,0,0,
+library,rename,"library.OverdueReport#line(Loan,LocalDate)",true,class,0,0,0,
+library,rename,"library.OverdueReport#line(Loan,LocalDate)",true,method,0,0,0,
+library,stub,"library.OverdueReport#line(Loan,LocalDate)",true,direct,0,0,0,
+library,stub,"library.OverdueReport#line(Loan,LocalDate)",true,class,0,0,0,
+library,stub,"library.OverdueReport#line(Loan,LocalDate)",true,method,0,0,0,
+library,rename,"library.ReminderService#remind(LocalDate)",true,direct,0,0,0,
+library,rename,"library.ReminderService#remind(LocalDate)",true,class,0,0,0,
+library,rename,"library.ReminderService#remind(LocalDate)",true,method,0,0,0,
+library,stub,"library.ReminderService#remind(LocalDate)",true,direct,0,0,0,
+library,stub,"library.ReminderService#remind(LocalDate)",true,class,0,0,0,
+library,stub,"library.ReminderService#remind(LocalDate)",true,method,0,0,0,
+library,rename,"library.ReservationQueue#join(Isbn,Member)",true,direct,1,1,0,library.ReservationService
+library,rename,"library.ReservationQueue#join(Isbn,Member)",true,class,1,1,0,library.ReservationService
+library,rename,"library.ReservationQueue#join(Isbn,Member)",true,method,1,1,0,library.ReservationService
+library,stub,"library.ReservationQueue#join(Isbn,Member)",true,direct,2,0,0,library.LibraryDesk library.ReservationService
+library,stub,"library.ReservationQueue#join(Isbn,Member)",true,class,2,0,0,library.LibraryDesk library.ReservationService
+library,stub,"library.ReservationQueue#join(Isbn,Member)",true,method,2,0,0,library.LibraryDesk library.ReservationService
+library,rename,"library.ReservationQueue#next(Isbn)",true,direct,1,1,0,library.ReservationService
+library,rename,"library.ReservationQueue#next(Isbn)",true,class,1,1,0,library.ReservationService
+library,rename,"library.ReservationQueue#next(Isbn)",true,method,1,1,0,library.ReservationService
+library,stub,"library.ReservationQueue#next(Isbn)",true,direct,2,0,0,library.LibraryDesk library.ReservationService
+library,stub,"library.ReservationQueue#next(Isbn)",true,class,2,0,0,library.LibraryDesk library.ReservationService
+library,stub,"library.ReservationQueue#next(Isbn)",true,method,2,0,0,library.LibraryDesk library.ReservationService
+library,rename,"library.ReservationQueue#length(Isbn)",true,direct,0,2,0,
+library,rename,"library.ReservationQueue#length(Isbn)",true,class,0,2,0,
+library,rename,"library.ReservationQueue#length(Isbn)",true,method,0,0,0,
+library,stub,"library.ReservationQueue#length(Isbn)",true,direct,0,2,0,
+library,stub,"library.ReservationQueue#length(Isbn)",true,class,0,2,0,
+library,stub,"library.ReservationQueue#length(Isbn)",true,method,0,0,0,
+library,rename,"library.ReservationService#reserve(Member,Book)",true,direct,1,0,0,library.LibraryDesk
+library,rename,"library.ReservationService#reserve(Member,Book)",true,class,1,0,0,library.LibraryDesk
+library,rename,"library.ReservationService#reserve(Member,Book)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.ReservationService#reserve(Member,Book)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.ReservationService#reserve(Member,Book)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.ReservationService#reserve(Member,Book)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.ReservationService#bookReturned(Book)",true,direct,1,0,0,library.LibraryDesk
+library,rename,"library.ReservationService#bookReturned(Book)",true,class,1,0,0,library.LibraryDesk
+library,rename,"library.ReservationService#bookReturned(Book)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.ReservationService#bookReturned(Book)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.ReservationService#bookReturned(Book)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.ReservationService#bookReturned(Book)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.SearchService#search(String)",true,direct,1,0,0,library.LibraryDesk
+library,rename,"library.SearchService#search(String)",true,class,1,0,0,library.LibraryDesk
+library,rename,"library.SearchService#search(String)",true,method,1,0,0,library.LibraryDesk
+library,stub,"library.SearchService#search(String)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.SearchService#search(String)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.SearchService#search(String)",true,method,1,0,0,library.LibraryDesk
+library,rename,"library.SearchService#normalize(String)",true,direct,0,1,0,
+library,rename,"library.SearchService#normalize(String)",true,class,0,1,0,
+library,rename,"library.SearchService#normalize(String)",true,method,0,1,0,
+library,stub,"library.SearchService#normalize(String)",true,direct,1,0,0,library.LibraryDesk
+library,stub,"library.SearchService#normalize(String)",true,class,1,0,0,library.LibraryDesk
+library,stub,"library.SearchService#normalize(String)",true,method,1,0,0,library.LibraryDesk
