@@ -39,6 +39,7 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 
 /** Desktop window: choose a project, choose a change, see what it may break. */
@@ -163,6 +164,7 @@ public final class MainWindow extends JFrame {
         table.setAutoCreateRowSorter(true);
         table.getColumnModel().getColumn(0).setPreferredWidth(520);
         explanation.setEditable(false);
+        explanation.setFont(status.getFont());
         explanation.setLineWrap(true);
         explanation.setWrapStyleWord(true);
         explanation.setMargin(new Insets(8, 8, 8, 8));
@@ -299,7 +301,7 @@ public final class MainWindow extends JFrame {
     }
 
     private void clearResults() {
-        tableModel.show(java.util.List.of());
+        tableModel.show(List.of());
         map.show(null);
         explanation.setText("");
         exportButton.setEnabled(false);
