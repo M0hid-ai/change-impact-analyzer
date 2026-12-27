@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+actor Developer as dev
+participant ":MainWindow" as win
+participant ":AnalysisController" as ctl
+participant ":ProjectParser" as par
+participant ":SourceScanner" as scan
+participant "task:JavacTask" as jdk
+participant ":DependencyCollector" as col
+participant "model:ProjectModel" as mod
+dev -> win : openProject(folder)
+win -> ctl : open(folder) [background thread]
+ctl -> par : parse(folder)
+par -> scan : findSources(folder)
+scan --> par : source files
+par -> jdk : parse(), analyze()
+jdk --> par : syntax trees and resolved elements
+par -> par : linkHierarchy(...)
+loop for each source file
+  par -> col : scan(unit)
+  col -> col : record(target, polymorphic)
+end
+create mod
+par -> mod : new(types, typeGraph, memberGraph, warnings)
+par --> ctl : model
+ctl --> win : model
+win -> win : showProject(model)
+win --> dev : list of types
+@enduml
