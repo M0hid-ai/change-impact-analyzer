@@ -3,6 +3,8 @@ package impact.evaluation;
 import impact.analysis.ImpactStrategy;
 import impact.analysis.Strategies;
 import impact.model.ChangeTarget;
+import impact.model.ImpactedType;
+import impact.model.MemberId;
 import impact.model.ProjectModel;
 import impact.model.TypeInfo;
 import impact.parser.MethodSites;
@@ -18,11 +20,14 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -33,8 +38,9 @@ import java.util.stream.Stream;
  * files stop compiling. A <em>stub</em>, where the body only returns a default value, shows which
  * classes have failing unit tests. The affected classes are the ground truth.
  *
- * <p>Usage: {@code Experiment <accuracy|speed> <name> <main sources> <test sources> <output folder>}.
- * Speed is a separate run because it must not share the processor with other work.
+ * <p>Usage: {@code Experiment <accuracy|risk|speed> <name> <main sources> <test sources> <output folder>}.
+ * Risk reuses the ground truth saved by accuracy. Speed is a separate run because it must not
+ * share the processor with other work.
  */
 public final class Experiment {
 
@@ -73,8 +79,9 @@ public final class Experiment {
                 Path.of(args[3]).toAbsolutePath().normalize(), output);
         switch (args[0]) {
             case "accuracy" -> experiment.measureAccuracy();
+            case "risk" -> experiment.checkRiskLevels();
             case "speed" -> experiment.measureSpeed();
-            default -> throw new IllegalArgumentException("Choose accuracy or speed, not " + args[0]);
+            default -> throw new IllegalArgumentException("Choose accuracy, risk or speed, not " + args[0]);
         }
         System.exit(0); // a stubbed loop may have left a test thread running
     }
@@ -218,6 +225,35 @@ public final class Experiment {
         System.out.printf(Locale.ROOT, "%s: %d types, %d lines, %d methods, %d type links, %d member links%n",
                 subject, project.types().size(), lines, methods, project.typeGraph().edgeCount(),
                 project.memberGraph().edgeCount());
+        System.out.print(csv);
+    }
+
+    /** Counts how many method chain predictions came true at each risk level. */
+    private void checkRiskLevels() throws Exception {
+        Pattern row = Pattern.compile("[^,]+,([^,]+),\"([^\"]+)\",true,method,\\d+,\\d+,\\d+,(.*)");
+        ImpactStrategy strategy = Strategies.byId("method");
+        Map<String, int[]> counts = new TreeMap<>();
+        for (String line : Files.readAllLines(output.resolve(subject + "-changes.csv"))) {
+            Matcher matcher = row.matcher(line);
+            if (!matcher.matches()) {
+                continue;
+            }
+            String kind = matcher.group(1);
+            String[] change = matcher.group(2).split("#", 2);
+            Set<String> actual = Set.of(matcher.group(3).split(" "));
+            ChangeTarget target = ChangeTarget.ofMember(new MemberId(change[0], change[1]));
+            for (ImpactedType type : strategy.analyze(project, target).impacted()) {
+                if (observable(kind).contains(type.name())) {
+                    int[] count = counts.computeIfAbsent(kind + "," + type.risk().ordinal() + type.risk(), k -> new int[2]);
+                    count[0]++;
+                    count[1] += actual.contains(type.name()) ? 1 : 0;
+                }
+            }
+        }
+        StringBuilder csv = new StringBuilder("subject,kind,risk,predicted,correct,share\n");
+        counts.forEach((key, count) -> csv.append(String.format(Locale.ROOT, "%s,%s,%d,%d,%.3f\n", subject,
+                key.replaceFirst(",\\d", ","), count[0], count[1], (double) count[1] / count[0])));
+        Files.writeString(output.resolve(subject + "-risk.csv"), csv);
         System.out.print(csv);
     }
 
