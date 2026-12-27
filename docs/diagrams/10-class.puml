@@ -1,0 +1,178 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+hide empty members
+skinparam classAttributeIconSize 0
+skinparam nodesep 25
+skinparam ranksep 45
+package impact.model {
+  enum DependencyKind {
+    +label() : String
+  }
+  class MemberId <<record>> {
+    type : String
+    signature : String
+  }
+  class "DependencyGraph<N>" as DependencyGraph {
+    +addDependency(from, to, kind)
+    +dependentsOf(node) : Map
+    +dependenciesOf(node) : Map
+  }
+  class TypeInfo <<record>> {
+    name : String
+    form : String
+    lines : int
+    +simpleName() : String
+  }
+  class ProjectModel {
+    +types() : Collection
+    +findType(name) : Optional
+  }
+  class ChangeTarget <<record>> {
+    type : String
+    +describe() : String
+  }
+  enum RiskLevel {
+    HIGH
+    MEDIUM
+    LOW
+    +fromDistance(int) : RiskLevel
+  }
+  class ImpactedType <<record>> {
+    name : String
+    distance : int
+    path : List
+    +risk() : RiskLevel
+  }
+  class ImpactReport <<record>> {
+    strategy : String
+    totalTypes : int
+    +impactedNames() : Set
+    +countAt(level) : long
+    +impactRatio() : double
+  }
+}
+package impact.parser {
+  class ProjectParser {
+    +parse(root) : ProjectModel
+  }
+  class SourceScanner {
+    +findSources(root) : List
+  }
+  class DependencyCollector
+  class OverrideIndex {
+    ~overridersOf(method) : Set
+    ~inheritedMethods(type) : List
+  }
+  class ElementNames {
+    ~idOf(member) : MemberId
+  }
+  class ProjectParseException
+}
+package impact.analysis {
+  interface ImpactStrategy {
+    +id() : String
+    +displayName() : String
+    +analyze(project, change) : ImpactReport
+  }
+  abstract class TypeLevelStrategy {
+    -maxDistance : int
+  }
+  class DirectImpactStrategy
+  class ClassChainStrategy
+  class MethodChainStrategy
+  class "ImpactTraversal<N>" as ImpactTraversal {
+    ~distanceTo(node) : int
+    ~pathTo(node) : List
+  }
+  class Strategies {
+    {static} +all() : List
+    {static} +byId(id) : ImpactStrategy
+  }
+  class ChangeTargetResolver {
+    +resolve(project, text) : ChangeTarget
+  }
+}
+package impact.report {
+  interface ReportWriter {
+    +format() : String
+    +write(report) : String
+  }
+  class TextReportWriter
+  class CsvReportWriter
+  class HtmlReportWriter
+  class ReportWriters {
+    {static} +byFormat(format) : ReportWriter
+  }
+}
+package impact.cli {
+  class CommandLineApp {
+    +run(args) : int
+  }
+}
+package impact.ui {
+  class MainWindow {
+    +openProject(folder)
+  }
+  class AnalysisController {
+    +open(folder) : ProjectModel
+    +analyze(change, strategy) : ImpactReport
+    +export(file, writer)
+  }
+  class ImpactTableModel
+  class ImpactMapPanel
+  class RiskColors
+}
+class impact.Main {
+  {static} +main(args)
+}
+impact.Main ..> MainWindow
+impact.Main ..> CommandLineApp
+MainWindow *-- AnalysisController
+MainWindow *-- ImpactTableModel
+MainWindow *-- ImpactMapPanel
+ImpactMapPanel ..> RiskColors
+MainWindow ..> RiskColors
+MainWindow ..> Strategies
+MainWindow ..> ReportWriters
+AnalysisController *-- ProjectParser
+AnalysisController ..> ImpactStrategy
+AnalysisController ..> ReportWriter
+CommandLineApp ..> ProjectParser
+CommandLineApp ..> Strategies
+CommandLineApp ..> ReportWriters
+CommandLineApp ..> ChangeTargetResolver
+Strategies o-- ImpactStrategy
+ReportWriters o-- ReportWriter
+ImpactStrategy <|.. TypeLevelStrategy
+TypeLevelStrategy <|-- DirectImpactStrategy
+TypeLevelStrategy <|-- ClassChainStrategy
+ImpactStrategy <|.. MethodChainStrategy
+TypeLevelStrategy ..> ImpactTraversal
+MethodChainStrategy ..> ImpactTraversal
+ReportWriter <|.. TextReportWriter
+ReportWriter <|.. CsvReportWriter
+ReportWriter <|.. HtmlReportWriter
+ProjectParser *-- SourceScanner
+ProjectParser ..> DependencyCollector
+ProjectParser ..> OverrideIndex
+ProjectParser ..> ElementNames
+ProjectParser ..> ProjectParseException
+DependencyCollector --> OverrideIndex
+DependencyCollector --> ElementNames
+ElementNames ..> MemberId
+ProjectParser ..> ProjectModel
+ImpactTraversal ..> DependencyGraph
+ImpactStrategy ..> ImpactReport
+ReportWriter ..> ImpactReport
+ChangeTargetResolver ..> ChangeTarget
+ProjectModel *-- "many" TypeInfo
+ProjectModel *-- "2" DependencyGraph
+DependencyGraph ..> DependencyKind
+TypeInfo o-- "many" MemberId
+ChangeTarget o-- "0..1" MemberId
+ImpactReport *-- "1" ChangeTarget
+ImpactReport *-- "many" ImpactedType
+ImpactedType ..> RiskLevel
+@enduml
