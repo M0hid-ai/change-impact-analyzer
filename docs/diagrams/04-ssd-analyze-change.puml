@@ -1,0 +1,19 @@
+@startuml
+skinparam shadowing false
+skinparam monochrome true
+skinparam ArrowColor #333333
+actor Developer as dev
+participant ":System" as sys
+dev -> sys : selectChange(type, member)
+dev -> sys : selectStrategy(strategy)
+dev -> sys : analyzeImpact()
+sys --> dev : affected types with risk and distance, impact map
+loop for each type of interest
+  dev -> sys : selectType(type)
+  sys --> dev : path from the change to the type
+end
+opt report needed
+  dev -> sys : exportReport(format, file)
+  sys --> dev : confirmation
+end
+@enduml
